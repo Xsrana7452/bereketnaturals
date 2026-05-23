@@ -9,6 +9,12 @@ import { motion } from "framer-motion";
 import { ChevronLeft, CheckCircle2, Package } from "lucide-react";
 import { getProductById, allProducts } from "@/data/products";
 
+export async function generateStaticParams() {
+  return allProducts.map((product) => ({
+    id: product.id,
+  }));
+}
+
 export default function ProductDetailPage({
   params,
 }: {
